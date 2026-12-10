@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Q_0=Q_1=1$ and $Q_{j+2}=2Q_{j+1}+Q_j$ for $j\\ge 0$.",
+      "id": "companion-pell",
+      "lean_fragment": "def feldmanCompanionPell : ℕ → ℕ\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * feldmanCompanionPell (n + 1) + feldmanCompanionPell n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $k\\ge 1$, set $N_k=(Q_{2k+1}-1)/2$.",
+      "id": "pell-index",
+      "lean_fragment": "def feldmanPellIndex (k : ℕ) : ℕ :=\n  (feldmanCompanionPell (2 * k + 1) - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $N$, define\n$$\nS_N=\\sum_{j=1}^{N}\\frac{1}{j^3},\\qquad R_N=\\zeta(3)-S_N,\\qquad\ng(N)=\\sqrt{\\frac{R_N}{2}}.\n$$",
+      "id": "half-zeta-tail",
+      "lean_fragment": "noncomputable def feldmanZetaTailSqrt (N : ℕ) : ℝ :=\n  Real.sqrt (((riemannZeta 3).re - ∑ j ∈ Finset.Icc 1 N, 1 / ((j : ℝ) ^ 3)) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k\\ge 1$, does the regular continued fraction of $g(N_k)$ have first and second positive-index partial quotients",
+      "id": "universal-regular-fraction",
+      "lean_fragment": "  ∀ k : ℕ, 1 ≤ k →\n    let cf := GenContFract.of (feldmanZetaTailSqrt (feldmanPellIndex k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_1\\bigl(g(N_k)\\bigr)=Q_{2k+1}",
+      "id": "first-partial-quotient",
+      "lean_fragment": "cf.s.get? 0 = some ⟨1, (feldmanCompanionPell (2 * k + 1) : ℝ)⟩ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_2\\bigl(g(N_k)\\bigr)=2Q_{2k+1}",
+      "id": "second-partial-quotient",
+      "lean_fragment": "cf.s.get? 1 = some ⟨1, 2 * (feldmanCompanionPell (2 * k + 1) : ℝ)⟩",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9178418506fc7338c1b722043b5c65dec28317f9",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies two existing stream entries of the real regular continued fraction for every positive Pell parameter. It formalizes the actual-floor question in Section 6.3(1), with the predicted values from equation (12).",
+      "credit": "David Victor Feldman posed the question in arXiv:2607.04077v1. The recorded theorem in Feldman’s accompanying Lean archive v1.1 covers k at least three. The cited TrureTuring theorem covers every k at least one.",
+      "motivation": "The two actual floors determine the beginning of the regular continued fraction used as the first input to Feldman’s Gosper calculation at the Pell indices. The arXiv v1 estimate left the smallest Pell index unresolved.",
+      "statement": "Let $Q_0=Q_1=1$ and $Q_{j+2}=2Q_{j+1}+Q_j$ for $j\\ge 0$. For an integer $k\\ge 1$, set $N_k=(Q_{2k+1}-1)/2$. For each positive integer $N$, define\n$$\nS_N=\\sum_{j=1}^{N}\\frac{1}{j^3},\\qquad R_N=\\zeta(3)-S_N,\\qquad\ng(N)=\\sqrt{\\frac{R_N}{2}}.\n$$\n\nFor every $k\\ge 1$, does the regular continued fraction of $g(N_k)$ have first and second positive-index partial quotients\n$$\na_1\\bigl(g(N_k)\\bigr)=Q_{2k+1},\\qquad a_2\\bigl(g(N_k)\\bigr)=2Q_{2k+1}?\n$$",
+      "title": "Feldman’s Open Problem 1 on the first two zeta-tail partial quotients at Pell indices"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个正整数 Pell 参数要求普通连分数流的前两项均存在，且分别等于式 (12) 的两项预测值。这样形式化了第 6.3 节第 (1) 项的实际取整问题。",
+      "credit": "David Victor Feldman 在 arXiv:2607.04077v1 提出此问。档案登记其配套 Lean v1.1 定理覆盖 k 至少为 3 的情形。所引 TrureTuring 定理覆盖每个 k 至少为 1 的情形。",
+      "motivation": "Feldman 的 Gosper 算法在 Pell 指标处用到半尾和平方根的普通连分数。原预印本的统一余项估计无法在最小的 Pell 指标处确定这两个实际取整值。",
+      "statement": "设 $Q_0=Q_1=1$，且对所有 $j\\ge 0$ 有 $Q_{j+2}=2Q_{j+1}+Q_j$。对整数 $k\\ge 1$，令 $N_k=(Q_{2k+1}-1)/2$。对每个正整数 $N$，定义\n$$\nS_N=\\sum_{j=1}^{N}\\frac{1}{j^3},\\qquad R_N=\\zeta(3)-S_N,\\qquad\ng(N)=\\sqrt{\\frac{R_N}{2}}.\n$$\n\n对每个 $k\\ge 1$，$g(N_k)$ 的普通连分数是否都有下列两个正下标部分商？\n$$\na_1\\bigl(g(N_k)\\bigr)=Q_{2k+1},\\qquad a_2\\bigl(g(N_k)\\bigr)=2Q_{2k+1}.\n$$",
+      "title": "Feldman 的开放问题 1：Pell 指标处 zeta 尾和的前两个部分商"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071339-550C-FeldmanPellZetaTailPartialQuotients",
+  "review_scope": {
+    "boundary_cases": "The first two parameters k=1 and k=2 give N=3 and N=20 and are included. The parameter k=0 is excluded by the lower bound stated in the frozen manuscript and supported by the original index sequence.",
+    "correspondence": {
+      "conclusion": "The first two positive-index quotients both exist and equal the companion Pell number at index 2k+1 and twice that number, respectively.",
+      "correspondence": "The two regular partial quotients correspond to stream positions zero and one, each with numerator one. Natural division by two is exact for the even Pell numerator.",
+      "definitions": "Use the companion Pell sequence with initial values 1 and 1, and the exact half of the cubic zeta tail under the real square root. The regular continued fraction is encoded by the Mathlib head and stream.",
+      "hypotheses": "The question ranges over all integer Pell parameters k at least one and uses positive integer N for the tail. Oddness of the companion Pell numbers makes the index integral automatically.",
+      "reviewer": "site-review--uDdqIEv3sopcSn-A_FTtOOKbm5E0wWNdxssOLfcdeo",
+      "scope": "The target registers Open Problem 1 as posed in arXiv v1. Conjecture 4.1 gives the surrounding formal pattern. Section 6.3(2)–(4) concerns separately located questions.",
+      "source_statement": "Feldman, arXiv:2607.04077v1, Section 6.3(1), pages 9–10, explicitly identifies the first two actual positive-index floors at the Pell indices. Section 1.1 gives the indices and equation (12) gives both values."
+    },
+    "dependencies": "The frozen target uses Mathlib for the real part of Riemann zeta at 3, finite sums on natural intervals, the real square root and regular continued fractions.",
+    "domains": "The sequence and Pell parameter are natural numbers. Positive integer parameters correspond exactly to naturals satisfying 1 ≤ k. The zeta tail and the two partial denominators are represented in the reals.",
+    "nonvacuity": "The parameter k=1 satisfies the premise and yields a positive integer index. Each Some equality requires an actual stream entry, so termination before either requested entry would falsify the corresponding equality.",
+    "preparer": "site-publication-9178418506fc7338c1b722043b5c65dec28317f9",
+    "reviewer": "site-review--uDdqIEv3sopcSn-A_FTtOOKbm5E0wWNdxssOLfcdeo",
+    "source_sha256": "1fdae52725b4c891295a193fd0e5e7a9ddd3e9c86be7e69d22dfac9aa23f2a39",
+    "target_digest": "9b7eb5b7611b7b4e2110ef7587039d68aadd7563f906ee97f6d8e0f3af2f1fc9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Victor Feldman"
+    ],
+    "locator": "§6.3(1), Open Problem 1, pp. 9–10. The Pell sequence and indices are defined in §1.1, p. 2. The two predicted entries are in (12), §4.2, p. 6.",
+    "path": "README.md",
+    "prior_credit": "Feldman posed the actual-floor question in arXiv v1 and proved the two floors for $k\\ge 3$ in his accompanying Lean archive v1.1. The cited TrureTuring theorem proves both floors for every $k\\ge 1$, including $k=1,2$.",
+    "revision": "9178418506fc7338c1b722043b5c65dec28317f9",
+    "sha256": "1fdae52725b4c891295a193fd0e5e7a9ddd3e9c86be7e69d22dfac9aa23f2a39"
+  },
+  "source_digest": "1fdae52725b4c891295a193fd0e5e7a9ddd3e9c86be7e69d22dfac9aa23f2a39",
+  "sources": {
+    "README.md": {
+      "sha256": "1fdae52725b4c891295a193fd0e5e7a9ddd3e9c86be7e69d22dfac9aa23f2a39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Feldman's companion Pell numbers. -/\ndef feldmanCompanionPell : ℕ → ℕ\n  | 0 => 1\n  | 1 => 1\n  | n + 2 => 2 * feldmanCompanionPell (n + 1) + feldmanCompanionPell n\n\ndef feldmanPellIndex (k : ℕ) : ℕ :=\n  (feldmanCompanionPell (2 * k + 1) - 1) / 2\n\nnoncomputable def feldmanZetaTailSqrt (N : ℕ) : ℝ :=\n  Real.sqrt (((riemannZeta 3).re - ∑ j ∈ Finset.Icc 1 N, 1 / ((j : ℝ) ^ 3)) / 2)\n\n/-- The first two positive-index partial quotients in Feldman's Open Problem 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    let cf := GenContFract.of (feldmanZetaTailSqrt (feldmanPellIndex k))\n    cf.s.get? 0 = some ⟨1, (feldmanCompanionPell (2 * k + 1) : ℝ)⟩ ∧\n      cf.s.get? 1 = some ⟨1, 2 * (feldmanCompanionPell (2 * k + 1) : ℝ)⟩\n",
+    "state": "preparing",
+    "target_digest": "9b7eb5b7611b7b4e2110ef7587039d68aadd7563f906ee97f6d8e0f3af2f1fc9"
+  },
+  "target_id": "proposition"
+}

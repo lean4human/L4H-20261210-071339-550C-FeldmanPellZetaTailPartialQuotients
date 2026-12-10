@@ -24,6 +24,30 @@
           "value": "这两项部分商用于第 4 节的 Gosper 算法。问题涵盖首个 Pell 指标 $N_1=3$，原文第 6.3 节第 (1) 项指出该处的余项估计无法确定这两项取整值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first two parameters k=1 and k=2 give N=3 and N=20 and are included. The parameter k=0 is excluded by the lower bound stated in the frozen manuscript and supported by the original index sequence.",
+        "correspondence": {
+          "conclusion": "The first two positive-index quotients both exist and equal the companion Pell number at index 2k+1 and twice that number, respectively.",
+          "correspondence": "The two regular partial quotients correspond to stream positions zero and one, each with numerator one. Natural division by two is exact for the even Pell numerator.",
+          "definitions": "Use the companion Pell sequence with initial values 1 and 1, and the exact half of the cubic zeta tail under the real square root. The regular continued fraction is encoded by the Mathlib head and stream.",
+          "hypotheses": "The question ranges over all integer Pell parameters k at least one and uses positive integer N for the tail. Oddness of the companion Pell numbers makes the index integral automatically.",
+          "reviewer": "site-review--uDdqIEv3sopcSn-A_FTtOOKbm5E0wWNdxssOLfcdeo",
+          "scope": "The target registers Open Problem 1 as posed in arXiv v1. Conjecture 4.1 gives the surrounding formal pattern. Section 6.3(2)–(4) concerns separately located questions.",
+          "source_statement": "Feldman, arXiv:2607.04077v1, Section 6.3(1), pages 9–10, explicitly identifies the first two actual positive-index floors at the Pell indices. Section 1.1 gives the indices and equation (12) gives both values."
+        },
+        "dependencies": "The frozen target uses Mathlib for the real part of Riemann zeta at 3, finite sums on natural intervals, the real square root and regular continued fractions.",
+        "domains": "The sequence and Pell parameter are natural numbers. Positive integer parameters correspond exactly to naturals satisfying 1 ≤ k. The zeta tail and the two partial denominators are represented in the reals.",
+        "evidence": {
+          "audit_sha256": "93b709496be117ac334b7ee1f84c2b2d28995a43a7521dfc3f4c6a39f5c23123",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e07a0cf74029a20a26de3c9289f656a794fff06d7600c6daf82240762bdf4554"
+        },
+        "nonvacuity": "The parameter k=1 satisfies the premise and yields a positive integer index. Each Some equality requires an actual stream entry, so termination before either requested entry would falsify the corresponding equality.",
+        "preparer": "site-publication-9178418506fc7338c1b722043b5c65dec28317f9",
+        "reviewer": "site-review--uDdqIEv3sopcSn-A_FTtOOKbm5E0wWNdxssOLfcdeo",
+        "source_sha256": "1fdae52725b4c891295a193fd0e5e7a9ddd3e9c86be7e69d22dfac9aa23f2a39",
+        "target_digest": "9b7eb5b7611b7b4e2110ef7587039d68aadd7563f906ee97f6d8e0f3af2f1fc9"
+      },
       "source": {
         "authors": [
           "David Victor Feldman"
@@ -34,7 +58,7 @@
         "revision": "9178418506fc7338c1b722043b5c65dec28317f9",
         "sha256": "1fdae52725b4c891295a193fd0e5e7a9ddd3e9c86be7e69d22dfac9aa23f2a39"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9b7eb5b7611b7b4e2110ef7587039d68aadd7563f906ee97f6d8e0f3af2f1fc9"
     }
   }

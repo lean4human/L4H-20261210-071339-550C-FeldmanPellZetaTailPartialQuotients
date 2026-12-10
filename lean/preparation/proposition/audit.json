@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first recurrence step gives Q_2=3 from Q_0=Q_1=1, and the next gives Q_3=7.",
+      "clause": "companion-pell",
+      "conclusion": "The recursive definition yields exactly the sequence needed in the index and in both partial-quotient values.",
+      "definitions": "The source gives Q_j as P_j plus P_{j−1} for j≥1 and lists the initial ones. Adding the Pell recurrences yields the recurrence in the frozen text.",
+      "dependencies": "The target defines feldmanCompanionPell by natural recursion. Section 1.1 supplies the Pell recurrence and companion sequence.",
+      "hypotheses": "The recurrence has no additional arithmetic premises. Its two summands come from the preceding two indices.",
+      "nonvacuity": "The recurrence and initial values determine an actual sequence of positive naturals. Every term is odd by induction.",
+      "quantifiers": "The recurrence applies to every natural j, including zero, with the two initial values given separately.",
+      "scope_and_credit": "The companion sequence is Feldman’s Section 1.1 input to the present question. It also occurs in the paper’s other Pell-index results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two admissible indices are N_1=3 and N_2=20. The natural extension at k=0 gives N_0=0.",
+      "clause": "pell-index",
+      "conclusion": "The resulting N_k is a positive integer and satisfies 2N_k+1=Q_{2k+1}, as in Section 1.1.",
+      "definitions": "Subtract one from Q_{2k+1}, then divide by two. Oddness makes division exact and positivity makes natural subtraction exact.",
+      "dependencies": "This clause uses feldmanCompanionPell and natural subtraction and division. The integrality argument supplies their intended integer meanings.",
+      "hypotheses": "The lower bound k≥1 gives 2k+1≥3. The positive companion recurrence implies Q_{2k+1}≥7.",
+      "nonvacuity": "There are admissible indices, including N_1=3. The recurrence yields a positive index for each admissible k.",
+      "quantifiers": "The index is used for each k≥1. The Lean function is total on naturals and the proposition evaluates it on the same positive parameters.",
+      "scope_and_credit": "Section 1.1 defines the same indices used in equation (12) and Open Problem 1. The source starts its list at N=3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes j=N, so the remaining series starts at N+1. At k=1 the finite sum includes the first three terms.",
+      "clause": "half-zeta-tail",
+      "conclusion": "The real square root receives (ζ(3) minus S_N) divided by two. The factor one half lies inside the square root.",
+      "definitions": "Finset.Icc 1 N sums exactly the terms 1/j cubed for j=1 through N. The real part at 3 is the real reciprocal-cube series value.",
+      "dependencies": "The definition uses Mathlib riemannZeta, Complex.re, Finset.Icc and Real.sqrt, with cubic powers and division in the reals.",
+      "hypotheses": "The positive index guarantees that the finite sum uses positive denominators. The remaining reciprocal-cube series has positive terms and converges.",
+      "nonvacuity": "The tail includes a strictly positive first omitted term at every finite N. Its half has a well-defined positive real square root.",
+      "quantifiers": "The manuscript defines the tail for each positive integer N. Lean defines it on naturals and the proposition applies it at N_k≥3.",
+      "scope_and_credit": "The abstract defines R_N and Sections 4.1 and 6.3(1) specify the half-tail square root as the input under discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument covers k=1 and k=2. The stream indexing starts after the head, so the integer part is outside the two checked positions.",
+      "clause": "universal-regular-fraction",
+      "conclusion": "The universal proposition asks for both partial-quotient equalities simultaneously on the same regular continued fraction.",
+      "definitions": "GenContFract.of takes the actual real value of g(N_k). The head is a_0, with a_1 and a_2 at zero-based stream positions zero and one.",
+      "dependencies": "Mathlib supplies GenContFract.of and its stream representation. The Pell index and zeta-tail square root come from the frozen definitions.",
+      "hypotheses": "The sole parameter restriction is k≥1. The definition of N_k supplies a positive index and the square root supplies the real argument.",
+      "nonvacuity": "The premise holds at k=1. The presence of some in both goals requires that the actual reciprocal-and-floor process reach those two positions.",
+      "quantifiers": "Every positive integer k is represented by a natural k under the sole implication premise 1 ≤ k.",
+      "scope_and_credit": "Section 6.3(1) asks about the actual continued fraction. Equation (12) identifies the pair predicted by the formal calculation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first Pell parameter the requested denominator is Q_3=7. The separate head a_0 is outside this obligation.",
+      "clause": "first-partial-quotient",
+      "conclusion": "Equality to some pair with numerator one and denominator Q_{2k+1} asserts existence and the predicted first value.",
+      "definitions": "The first positive-index regular quotient a_1 is the denominator of the first stream pair at index zero.",
+      "dependencies": "The first equality uses the stream accessor and the natural-to-real cast of the companion Pell number.",
+      "hypotheses": "The stream is computed from the real half-tail square root at the Pell index, with the shared positive-parameter assumption.",
+      "nonvacuity": "The option equality excludes premature termination before the first post-head entry and fixes its value.",
+      "quantifiers": "The first partial-quotient equality is required for every k satisfying the same premise 1 ≤ k.",
+      "scope_and_credit": "This is equation (12)’s first value and the first actual floor in Feldman’s Section 6.3(1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the second required denominator is 14. The claim permits the stream to terminate after the two requested entries.",
+      "clause": "second-partial-quotient",
+      "conclusion": "The second stream entry must exist, have numerator one and have denominator twice Q_{2k+1} in the reals.",
+      "definitions": "The second positive-index regular quotient a_2 is the denominator of the second stream pair at index one.",
+      "dependencies": "The second equality uses the same stream accessor and the real doubling of the cast companion Pell number.",
+      "hypotheses": "The second equality uses the same real input and the same positive Pell parameter as the first.",
+      "nonvacuity": "The option equality requires the second entry to exist, so reaching only the first entry is insufficient.",
+      "quantifiers": "The second equality holds under the same universal positive-parameter quantifier as the first equality.",
+      "scope_and_credit": "The second value is the other equality in equation (12) and Open Problem 1. Later entries are outside the frozen proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e07a0cf74029a20a26de3c9289f656a794fff06d7600c6daf82240762bdf4554",
+  "repository": "lean4human/L4H-20261210-071339-550C-FeldmanPellZetaTailPartialQuotients",
+  "reviewer_operation": "site-review--uDdqIEv3sopcSn-A_FTtOOKbm5E0wWNdxssOLfcdeo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the companion Pell recurrence and index, defines the cubic zeta tail and its half-tail square root, and asks for both actual regular continued-fraction floors for every integer k≥1. Section 1.1 and equation (12) of arXiv:2607.04077v1 supply the index and the two values. Section 6.3(1) states the actual-floor question and flags the smallest case. The Lean target preserves the definitions and lower bound and asks for the existence and value of both post-head entries. The broader formal prediction and the subsequent questions have their own source coordinates.",
+  "source_digest": "1fdae52725b4c891295a193fd0e5e7a9ddd3e9c86be7e69d22dfac9aa23f2a39",
+  "target_id": "proposition"
+}
