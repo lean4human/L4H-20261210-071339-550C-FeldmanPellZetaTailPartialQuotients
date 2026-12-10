@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071339-550C-FeldmanPellZetaTailPartialQuotients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $Q_0=Q_1=1$ and $Q_{j+2}=2Q_{j+1}+Q_j$ for $j\\ge 0$. For an integer $k\\ge 1$, set $N_k=(Q_{2k+1}-1)/2$. For each positive integer $N$, define\n$$\nS_N=\\sum_{j=1}^{N}\\frac{1}{j^3},\\qquad R_N=\\zeta(3)-S_N,\\qquad\ng(N)=\\sqrt{\\frac{R_N}{2}}.\n$$\n\nFor every $k\\ge 1$, does the regular continued fraction of $g(N_k)$ have first and second positive-index partial quotients\n$$\na_1\\bigl(g(N_k)\\bigr)=Q_{2k+1},\\qquad a_2\\bigl(g(N_k)\\bigr)=2Q_{2k+1}?\n$$",
+          "title": "Feldman’s Open Problem 1 on the first two zeta-tail partial quotients at Pell indices",
+          "value": "The two partial quotients are inputs to the Gosper calculation in §4. The question includes the first Pell index $N_1=3$, where §6.3(1) records that the remainder estimate did not determine the floors."
+        },
+        "zh": {
+          "statement": "设 $Q_0=Q_1=1$，且对所有 $j\\ge 0$ 有 $Q_{j+2}=2Q_{j+1}+Q_j$。对整数 $k\\ge 1$，令 $N_k=(Q_{2k+1}-1)/2$。对每个正整数 $N$，定义\n$$\nS_N=\\sum_{j=1}^{N}\\frac{1}{j^3},\\qquad R_N=\\zeta(3)-S_N,\\qquad\ng(N)=\\sqrt{\\frac{R_N}{2}}.\n$$\n\n对每个 $k\\ge 1$，$g(N_k)$ 的普通连分数是否都有下列两个正下标部分商？\n$$\na_1\\bigl(g(N_k)\\bigr)=Q_{2k+1},\\qquad a_2\\bigl(g(N_k)\\bigr)=2Q_{2k+1}.\n$$",
+          "title": "Feldman 的开放问题 1：Pell 指标处 zeta 尾和的前两个部分商",
+          "value": "这两项部分商用于第 4 节的 Gosper 算法。问题涵盖首个 Pell 指标 $N_1=3$，原文第 6.3 节第 (1) 项指出该处的余项估计无法确定这两项取整值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Victor Feldman"
+        ],
+        "locator": "§6.3(1), Open Problem 1, pp. 9–10. The Pell sequence and indices are defined in §1.1, p. 2. The two predicted entries are in (12), §4.2, p. 6.",
+        "path": "README.md",
+        "prior_credit": "Feldman posed the actual-floor question in arXiv v1 and proved the two floors for $k\\ge 3$ in his accompanying Lean archive v1.1. The cited TrureTuring theorem proves both floors for every $k\\ge 1$, including $k=1,2$.",
+        "revision": "9178418506fc7338c1b722043b5c65dec28317f9",
+        "sha256": "1fdae52725b4c891295a193fd0e5e7a9ddd3e9c86be7e69d22dfac9aa23f2a39"
+      },
+      "state": "preparing",
+      "target_digest": "9b7eb5b7611b7b4e2110ef7587039d68aadd7563f906ee97f6d8e0f3af2f1fc9"
+    }
+  }
 }
